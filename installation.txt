@@ -1,0 +1,4 @@
+cd frontend
+change package.json to index.html
+npm install 
+npm start

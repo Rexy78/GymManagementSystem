@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gym Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Roboto', sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 80px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a, .dropbtn {
+      color: rgb(15, 177, 99);
+      text-decoration: none;
+      font-size: 16px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    nav a:hover, .dropbtn:hover {
+      background: #1abc9c;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #ffffff;
+      min-width: 180px;
+      right: 0;
+      top: 100%;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .dropdown-content a {
+      color: #2c3e50;
+      padding: 12px 16px;
+      display: block;
+      font-size: 14px;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: #2c3e50;
+      color: white;
+      flex: 1;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .mission {
+      background: #2c3e50;
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .mission h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .mission p {
+      font-size: 18px;
+      max-width: 900px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .mission h2 {
+        font-size: 28px;
+      }
+
+      .mission p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">PrimeFit Gym</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <div class="dropdown">
+        <button class="dropbtn">Login ▾</button>
+        <div class="dropdown-content">
+          <a href="adminlogin.html">Login as Admin</a>
+          <a href="userlogin.html">Login as User</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Stay Fit. Stay Healthy.</h1>
+    <p>Manage your gym experience easily and securely with our powerful tools.</p>
+  </section>
+
+  <section class="mission">
+    <h2>Our Mission</h2>
+    <p>
+      To Extend Lives, Restore Good Health and Enhance Physical Fitness Levels of members so as to nurture them to have a Devoted Heart, a Purposeful Soul and a Courageous Mind.
+    </p>
+  </section>
+
+  <footer>
+    &copy; 2025 Gym Management System. All rights reserved.
+  </footer>
+
+</body>
+</html>

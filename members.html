@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Members | Gym Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadMembers()">
+    <div class="members-container">
+        <h1>Registered Members</h1>
+        <div id="members-list"></div>
+
+        <button onclick="window.location.href='admindashboard.html'">Back</button>
+    </div>
+
+    <script>
+        async function loadMembers() {
+            try {
+                const response = await fetch('http://localhost:8080/api/members');
+                const members = await response.json();
+
+                const membersList = document.getElementById('members-list');
+                membersList.innerHTML = '';
+
+                if (Array.isArray(members) && members.length > 0) {
+                    members.forEach(member => {
+                        const memberItem = document.createElement('div');
+                        memberItem.className = 'member-item';
+                        memberItem.innerHTML = `
+                            <strong>${member.username}</strong> | ${member.email}
+                            <button onclick="deleteMember(${member.id})">Delete</button>
+                        `;
+                        membersList.appendChild(memberItem);
+                    });
+                } else {
+                    membersList.innerHTML = '<p>No members found.</p>';
+                }
+            } catch (error) {
+                console.error('Error loading members:', error);
+                document.getElementById('members-list').innerHTML = '<p>Error loading members. Please try again later.</p>';
+            }
+        }
+
+        async function deleteMember(id) {
+            if (confirm('Are you sure you want to delete this member?')) {
+                try {
+                    const response = await fetch(`http://localhost:8080/api/members/${id}`, {
+                        method: 'DELETE'
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        alert('Member deleted successfully.');
+                        loadMembers();
+                    } else {
+                        alert('Failed to delete member.');
+                    }
+                } catch (error) {
+                    console.error('Error deleting member:', error);
+                    alert('An error occurred while deleting the member.');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

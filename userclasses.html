@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Classes | Gym Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="classes-container">
+        <header>
+            <h1>Class Schedules</h1>
+        </header>
+        <table id="classes-table">
+            <thead>
+                <tr>
+                    <th>Class Name</th>
+                    <th>Schedule Day</th>
+                    <th>Instructor Name</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody id="classes-list">
+            </tbody>
+        </table>
+        <button class="back-button" onclick="window.location.href='userdashboard.html'">Back</button>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadClasses();
+        });
+    </script>
+</body>
+</html>

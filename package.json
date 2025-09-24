@@ -1,0 +1,11 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "login.html",
+    "start":"login.html"
+  },
+  "devDependencies": {
+    "lite-server": "^2.6.1"
+  }
+}
